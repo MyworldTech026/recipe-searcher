@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flavour — Recipe Finder</title>
+  <link rel="stylesheet" href="recipe.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- BACKGROUND DECORATION -->
+  <div class="bg-circle bg-circle-1"></div>
+  <div class="bg-circle bg-circle-2"></div>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-logo">Flavour<span>.</span></div>
+    <div class="nav-tagline">Discover recipes from around the world</div>
+  </nav>
+
+  <!-- HERO / SEARCH -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-label">// what's cooking?</div>
+      <h1 class="hero-title">Find your next<br><em>favourite meal</em></h1>
+      <p class="hero-subtitle">Search from thousands of recipes worldwide</p>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          class="js-search-input search-input"
+          placeholder="Search recipes e.g. chicken, pasta, jollof..."
+        />
+        <button class="js-search-btn search-btn">Search</button>
+      </div>
+
+      <div class="js-error error hidden"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section class="results-section js-results-section hidden">
+    <div class="results-inner">
+
+      <div class="results-header">
+        <h2 class="results-title">Results</h2>
+        <span class="js-results-count results-count"></span>
+      </div>
+
+      <div class="js-recipes-grid recipes-grid"></div>
+
+    </div>
+  </section>
+
+  <!-- RECIPE MODAL -->
+  <div class="js-modal-overlay modal-overlay hidden">
+    <div class="js-modal modal">
+
+      <button class="js-modal-close modal-close">✕</button>
+
+      <div class="modal-inner">
+
+        <!-- LEFT -->
+        <div class="modal-left">
+          <img class="js-modal-image modal-image" src="" alt="" />
+          <div class="modal-badges">
+            <span class="js-modal-category modal-badge"></span>
+            <span class="js-modal-area modal-badge badge-outline"></span>
+          </div>
+          <div class="modal-actions">
+            <a class="js-modal-youtube modal-action-btn" href="" target="_blank">▶ Watch on YouTube</a>
+            <a class="js-modal-source modal-action-btn modal-action-ghost" href="" target="_blank">View Source ↗</a>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="modal-right">
+          <h2 class="js-modal-title modal-title"></h2>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">Ingredients</h3>
+            <ul class="js-modal-ingredients modal-ingredients"></ul>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">Instructions</h3>
+            <p class="js-modal-instructions modal-instructions"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- LOADING STATE -->
+  <div class="js-loading loading hidden">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Finding recipes...</div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="js-empty empty hidden">
+    <div class="empty-icon">🍽️</div>
+    <div class="empty-title">No recipes found</div>
+    <div class="empty-desc">Try searching for something else</div>
+  </div>
+
+  <script src="recipe.js"></script>
+</body>
+</html>
+
